@@ -79,3 +79,21 @@ class PropEvaluator:
         if abs(T - self.T_sat) <= self.BANDA_SAT * self.T_sat:
             return float(CP.PropsSI("H", "P", self.P, "Q", 1, self.fluid))
         return float(CP.PropsSI("H", "P", self.P, "T", T, self.fluid))
+
+    def entalpia_perfil(self, T):
+        """h(T,P) [J/kg] sobre un perfil completo (para el balance transitorio).
+
+        Versión vectorizada de ``entalpia``. Aplica el mismo desplazamiento de los
+        nodos pegados a T_sat que ``evaluar``, pero sin alterar el contador
+        ``ajustados_sat`` (este método es de diagnóstico, no de la integración).
+        """
+        n0 = self.ajustados_sat
+        Ts = self._alejar_de_saturacion(T)
+        self.ajustados_sat = n0
+        h = np.asarray(CP.PropsSI("H", "P", self.P, "T", Ts, self.fluid), dtype=float)
+        malos = ~np.isfinite(h)
+        if malos.any():
+            self.fallos["h"] = self.fallos.get("h", 0) + int(malos.sum())
+            warnings.warn(f"CoolProp devolvió {int(malos.sum())} entalpías no finitas "
+                          f"(T en [{Ts.min():.2f},{Ts.max():.2f}] K)")
+        return h

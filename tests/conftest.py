@@ -44,7 +44,8 @@ def nuevo_tanque():
     return crear_tanque
 
 
-def crear_tanque_amoniaco(U=0.20, LF=0.90, dz=0.05, eta_w=ETA_W):
+def crear_tanque_amoniaco(U=0.20, LF=0.90, dz=0.05, eta_w=ETA_W, cls=TankSteady,
+                          time_interval=3600.0):
     """Tanque de amoniaco refrigerado REALISTA (terminal tipo Mejillones, Chile).
 
     Parametros con fuente:
@@ -61,7 +62,7 @@ def crear_tanque_amoniaco(U=0.20, LF=0.90, dz=0.05, eta_w=ETA_W):
     diseno < 0.04 %/dia reportado por Belapurkar.
     """
     D_I_NH3, D_O_NH3, V_NH3, T_AIR_NH3 = 22.0, 22.35, 7335.0, 291.6
-    t = TankSteady(D_I_NH3, D_O_NH3, V_NH3, LF)
+    t = cls(D_I_NH3, D_O_NH3, V_NH3, LF)
     t.set_HeatTransProps(U, U, T_AIR_NH3, Q_b_fixed=None, Q_roof=0, eta_w=eta_w)
     cg = Cryogen(name="ammonia")
     cg.set_coolprops(P)
@@ -69,4 +70,5 @@ def crear_tanque_amoniaco(U=0.20, LF=0.90, dz=0.05, eta_w=ETA_W):
     t.U_roof = 0
     n = 1 + int(round(t.l_V / dz))
     t.z_grid = np.linspace(0, 1, n)
+    t.time_interval = time_interval   # solo lo usa el solver transitorio
     return t
