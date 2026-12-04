@@ -221,3 +221,10 @@ __marimo__/
 
 # macOS
 .DS_Store
+docs/
+
+# Editor local
+.vscode/
+
+# Figuras de prueba de CryoEvap (no son resultados del proyecto)
+figs/borradores/
