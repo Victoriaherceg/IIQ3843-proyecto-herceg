@@ -1,7 +1,8 @@
-# Versiones con las que se desarrolló (Python 3.13, venv de ~/CryoEvap)
+# Versiones con las que se desarrolló (Python 3.13)
 numpy>=2.0
 scipy>=1.13
 CoolProp>=7.0
 matplotlib>=3.8
 pytest>=9.0
-# cryoevap: clon de Felipe Huerta en ~/CryoEvap (instalado en modo editable en el venv; NO se modifica)
+# CryoEvap (Felipe Huerta), fijado a un commit del autor (solo modifica plots.py); no se modifica
+cryoevap @ git+https://github.com/Victoriaherceg/CryoEvap.git@859e9ba2365df3071bd50ce761ac03b69c51fc3a

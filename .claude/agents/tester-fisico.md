@@ -37,6 +37,6 @@ que es del orquestador: no los dupliques ni lo modifiques.)
   Si usas amoníaco, marca los datos del tanque como SUPUESTO en el docstring.
 - Cada test debe poder fallar: compara contra un valor esperado concreto con tolerancia justificada.
 - Mantén los tests rápidos (malla moderada); marca los lentos con `@pytest.mark.slow`.
-- Ejecuta `~/CryoEvap/.venv/bin/python -m pytest tests/ -v` al terminar.
+- Ejecuta `python -m pytest tests/ -v` al terminar.
 - Si un test falla, NO lo cambies para que pase ni relajes la tolerancia: reporta qué falló
   y la causa probable.

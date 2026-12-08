@@ -5,7 +5,7 @@ Reproduce el BOR para varios U y lo compara con el boil-off de diseno citado
 `crear_tanque_amoniaco` (tests/conftest.py).
 
 Correr desde la raiz del repo:
-    ~/CryoEvap/.venv/bin/python scripts/caso_amoniaco.py
+    python scripts/caso_amoniaco.py
 """
 import os
 import sys

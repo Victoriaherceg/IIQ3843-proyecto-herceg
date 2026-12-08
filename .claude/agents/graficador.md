@@ -8,7 +8,7 @@ model: sonnet
 Generas figuras y reportes a partir del modelo ya implementado (`src/tank_steady.py`, casos B y C).
 Solo creas o editas archivos en `scripts/`, `figs/`, `results/` y `reports/`.
 Nunca modifiques el modelo principal (`src/`) ni `tests/`.
-Intérprete: `~/CryoEvap/.venv/bin/python`.
+Intérprete: `python` del entorno del proyecto (`pip install -r requirements.txt`).
 
 # Métricas
 - BOR = BOG·86400 / (ρ_L V LF) × 100  [%/día]
@@ -33,7 +33,7 @@ Si los datos del tanque son supuestos, indícalo en la leyenda o en el pie.
 # Reporte (reports/reporte.md)
 1. Resumen de cambios: archivos y funciones creados o modificados.
 2. Tabla de convergencia de malla y del `while` (iteraciones, tolerancia, orden observado).
-3. Resultado de los tests (ejecuta `~/CryoEvap/.venv/bin/python -m pytest tests/ -v` y resume).
+3. Resultado de los tests (ejecuta `python -m pytest tests/ -v` y resume).
 4. Tabla de ε_BOR por caso, propiedad y parámetro.
 5. Cada figura con 2–3 líneas de interpretación.
 6. Limitaciones del método y próximos pasos.

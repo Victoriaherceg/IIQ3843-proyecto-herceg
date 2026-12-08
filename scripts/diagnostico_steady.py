@@ -1,6 +1,9 @@
-"""Pruebas del solver estacionario TankSteady (LH2 de CryoEvap/tests/LH2_example.py).
+"""Diagnóstico antiguo del solver estacionario TankSteady (LH2 de CryoEvap/tests/LH2_example.py).
 
-Uso:  ~/CryoEvap/.venv/bin/python scripts/test_steady.py [--fluid hydrogen|ammonia] [--LF 0.9] [--t_trans_h 6]
+No es un test de pytest: es un script que imprime convergencia, consistencia B/C, balance,
+malla y la comparación con el transiente de CryoEvap. Los tests están en tests/.
+
+Uso:  python scripts/diagnostico_steady.py [--fluid hydrogen|ammonia] [--LF 0.9] [--t_trans_h 6]
 Parámetros del tanque = los de LH2_example.py (para amoníaco: SUPUESTO, mismas dimensiones/U/T_air).
 """
 import sys, os, argparse, warnings

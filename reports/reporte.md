@@ -46,7 +46,7 @@ el orden del residuo sale de la pendiente de fig05 (~1). Datos: `results/fig05_c
 verificada): ruido de CoolProp/solver sobre 1e-9 K. Los resultados de este reporte usan N ≤ 1281.
 
 ## 3. Tests
-`~/CryoEvap/.venv/bin/python -m pytest tests/ -v`: **50 passed** en ~1 s.
+`python -m pytest tests/ -v`: **50 passed** en ~1 s.
 - `test_fisica.py` (26, `tester-fisico`): convergencia de la iteración, cotas de temperatura,
   monotonía, sin calor en el vapor (U_V = 0 / η_w = 1), balance global, un solo flag; B y C, ambos fluidos.
 - `test_regresion.py` (24, orquestador): C sin flags = B; B = forma α de CryoEvap; B = estacionario

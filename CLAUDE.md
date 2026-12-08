@@ -45,7 +45,7 @@ repetir hasta max|ΔT| < tol. Con T_V convergido:
 - Re-revisión 11-nov: **VERIFICADO** (18 mutaciones; 2 no detectadas: Robin ×2 y BOR con 86000 s).
   Reservas: los números usan `vint_zero=False` (H2-C balance del vapor −1,8 %); BOR absoluto y Robin
   sin test; `while` no converge en NH3 con N ≥ 5121 (resultados con N ≤ 1281).
-  `scripts/test_steady.py` queda como diagnóstico antiguo.
+  `scripts/diagnostico_steady.py` queda como diagnóstico antiguo.
 
 # Flujo de trabajo
 1. Implementación (tú): `src/` y `tests/test_regresion.py` (límite de consistencia: C con flags en False
@@ -72,8 +72,8 @@ repetir hasta max|ΔT| < tol. Con T_V convergido:
 - Idioma: español. Ecuaciones en LaTeX cuando se redacte texto para informe.
 
 # Entorno
-- Intérprete: `~/CryoEvap/.venv/bin/python` (Python 3.13; numpy, scipy, CoolProp, matplotlib, pytest).
-  pytest 9.2 instalado (11-nov). Activar: `source ~/CryoEvap/.venv/bin/activate`.
+- Intérprete: `python` de un entorno con `pip install -r requirements.txt` (Python 3.13; numpy, scipy,
+  CoolProp, matplotlib, pytest y cryoevap fijado al commit 859e9ba del fork). Nunca rutas absolutas.
 - Repo: `~/IIQ3843-proyecto-herceg` → `src/`, `tests/`, `scripts/`, `figs/`, `results/`, `reports/`,
   `README.md`, `requirements.txt`.
 - Material del curso (fuera del repo): `~/Desktop/UC/2026-2/Procesamiento de Hidrógeno/Proyecto Individual/`.

@@ -5,7 +5,7 @@ para ver si el residuo tiende a cero al refinar (sería error NUMÉRICO) o se
 estanca en un valor fijo (sería inconsistencia del MODELO).
 
 Correr desde la raíz del repo:
-    ~/CryoEvap/.venv/bin/python scripts/verificar_residuo.py
+    python scripts/verificar_residuo.py
 """
 import os
 import sys
