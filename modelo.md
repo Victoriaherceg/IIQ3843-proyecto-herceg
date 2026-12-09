@@ -46,7 +46,7 @@ El tanque se divide en dos zonas separadas por la interfaz líquido–vapor, ubi
 
 ### Referencias
 
-1. Huerta, F., & Vesovic, V. (2025). *CryoEvap: a Python package for modelling the evaporation of cryogenic liquids*. SoftwareX. (Paquete de software y modelo físico-matemático 1-D sobre el que se basa este trabajo.)
+1. Huerta, F., & Vesovic, V. (2025). *CryoEvap: An open-source software to simulate the evaporation of cryogenic liquids in vertically orientated storage tanks*. SoftwareX, 30, 102099. https://doi.org/10.1016/j.softx.2025.102099 (Paquete de software y modelo físico-matemático 1-D sobre el que se basa este trabajo.)
 2. Huerta, F., & Vesovic, V. (2019). *A realistic vapour-phase heat transfer model for the weathering of LNG stored in large tanks*. Fuel, 235, 359–371. doi:10.1016/j.fuel.2018.07.085. (Modelo de transferencia de calor y estratificación del vapor.)
 3. Bell, I. H., Wronski, J., Quoilin, S., & Lemort, V. (2014). *Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp*. Industrial & Engineering Chemistry Research, 53(6), 2498–2508. doi:10.1021/ie4033999. (Evaluación de las propiedades termofísicas.)
 
