@@ -235,10 +235,10 @@ Marcar lo que corresponda:
 
 | Herramienta y modelo | Para qué la usé | Archivos / secciones | Cómo lo verifiqué o corregí |
 |---|---|---|---|
-| Claude (Anthropic) | Apoyo para implementar y depurar la extensión de propiedades locales (forma conservativa, k armónica en caras, integrador BDF) | src/tank_transient.py, src/tank_steady.py, tests/ | Corrí los 66 tests y verifiqué la conservación (< 1 %) en mi entorno |
-| Claude (Anthropic) | Redactar docstrings y las secciones de reproducibilidad | docstrings, §3–4 | Ejecuté los comandos y confirmé que las rutas y scripts corren |
-| Claude (Anthropic) | Mejorar el esquema físico y el pie/título de la figura de conservación | figs/fig00, esquema | Regeneré fig00 con mi código y la contrasté con mis datos (tab01) |
-| Claude (Anthropic) | Redactar y estructurar el texto a partir de mis resultados | README §1–8 | Contrasté cada número con mis CSV (tab01, tab02, caso_amoniaco) y corregí |
+| Claude Opus 5 | Apoyo para implementar y depurar la extensión de propiedades locales (forma conservativa, k armónica en caras, integrador BDF) | src/tank_transient.py, src/tank_steady.py, tests/ | Corrí los 66 tests y verifiqué la conservación (< 1 %) en mi entorno |
+| Claude Opus 5 | Scripts que generan las figuras y tablas (barridos, balance del vapor, ε_BOR) | scripts/ (fig00, fig05, tab01, tab02, caso_amoniaco) | Ejecuté cada script y contrasté los CSV de salida.
+| Claude Opus 5 | Suite de pruebas: regresión (C sin flags = B, B vs CryoEvap, convergencia de malla), coherencia física y transitorio | tests/test_regresion.py, tests/test_fisica.py, tests/test_transitorio.py | Los 66 tests pasan; revisé que ningún test se debilitara para pasar |
+| Claude Opus 5| Evaluación de propiedades del vapor con CoolProp por nodo (manejo de NaN/inf en saturación, banda de saturación) | src/properties.py | Tests de propiedades; comparé contra valores de CoolProp |
 
 ### b) Cómo aproveché lo entregado por la IA
 
