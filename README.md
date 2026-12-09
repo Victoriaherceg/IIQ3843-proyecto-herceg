@@ -205,7 +205,7 @@ Pero hay ciertas limitaciones. El modelo es isobárico: supone presión constant
 
 A partir de aquí, el modelo se puede extender en varias direcciones. La más inmediata es levantar el supuesto isobárico con un barrido de presión, que permitiría seguir la variación del calor latente ΔH_LV y capturar la autopresurización que aparece cuando el tanque no se ventea. Una segunda línea es incorporar la viscosidad del vapor μ(T), que aquí no interviene, en un criterio de convección natural basado en el número de Rayleigh, para acotar hasta qué punto la hipótesis 1-D sigue siendo válida. Una tercera es un estudio sistemático en otros fluidos: las corridas preliminares en hidrógeno ya muestran que el sesgo de conservación del caso promediado es mucho mayor que en amoníaco (del orden de −4 % frente a −0,8 %), mientras que su efecto sobre el BOR es incluso menor (ε_BOR ≈ −0,0004 %). Es decir, el beneficio del tratamiento local sobre la conservación crece con el salto de temperatura entre el vapor y la saturación, aunque su efecto sobre el BOR siga siendo despreciable; mapear esa tendencia en varios fluidos (H₂, N₂, amoníaco) completaría el cuadro.
 
-## 9 Referencias
+## 9. Referencias
 
 - Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: A review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
 - Belapurkar, V. C. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.pdf
@@ -235,10 +235,10 @@ Marcar lo que corresponda:
 
 | Herramienta y modelo | Para qué la usé | Archivos / secciones | Cómo lo verifiqué o corregí |
 |---|---|---|---|
-| Claude Opus 5 | Apoyo para implementar y depurar la extensión de propiedades locales (forma conservativa, k armónica en caras, integrador BDF) | src/tank_transient.py, src/tank_steady.py, tests/ | Corrí los 66 tests y verifiqué la conservación (< 1 %) en mi entorno |
-| Claude Opus 5 | Scripts que generan las figuras y tablas (barridos, balance del vapor, ε_BOR) | scripts/ (fig00, fig05, tab01, tab02, caso_amoniaco) | Ejecuté cada script y contrasté los CSV de salida.
-| Claude Opus 5 | Suite de pruebas: regresión (C sin flags = B, B vs CryoEvap, convergencia de malla), coherencia física y transitorio | tests/test_regresion.py, tests/test_fisica.py, tests/test_transitorio.py | Los 66 tests pasan; revisé que ningún test se debilitara para pasar |
-| Claude Opus 5| Evaluación de propiedades del vapor con CoolProp por nodo (manejo de NaN/inf en saturación, banda de saturación) | src/properties.py | Tests de propiedades; comparé contra valores de CoolProp |
+| Claude Opus 4.8 | Apoyo para implementar y depurar la extensión de propiedades locales (forma conservativa, k armónica en caras, integrador BDF) | src/tank_transient.py, src/tank_steady.py, tests/ | Corrí los 66 tests y verifiqué la conservación (< 1 %) en mi entorno |
+| Claude Opus 4.8 | Scripts que generan las figuras y tablas (barridos, balance del vapor, ε_BOR) | scripts/ (fig00, fig05, tab01, tab02, caso_amoniaco) | Ejecuté cada script y contrasté los CSV de salida. |
+| Claude Opus 4.8 | Suite de pruebas: regresión (C sin flags = B, B vs CryoEvap, convergencia de malla), coherencia física y transitorio | tests/test_regresion.py, tests/test_fisica.py, tests/test_transitorio.py | Los 66 tests pasan; revisé que ningún test se debilitara para pasar |
+| Claude Opus 4.8 | Evaluación de propiedades del vapor con CoolProp por nodo (manejo de NaN/inf en saturación, banda de saturación) | src/properties.py | Tests de propiedades; comparé contra valores de CoolProp |
 
 ### b) Cómo aproveché lo entregado por la IA
 
@@ -246,7 +246,7 @@ Usé la IA para acelerar la comprensión del código base, organizar referencias
 
 ### c) Reflexión sobre la calidad
 
-La IA fue útil y precisa en la estructura de lo pedido, la redacción y la organización, y me ahorró tiempo en la revisión de textp y en la búsqueda de referencias. Sin embargo, tuvo algunos errores en relaciones o números que no coincidían con mis corridas, así que tuve que contrastar mis resultados para afirmar con precisión y seguridad. Por ejemplo, escribió que RK45 era "80× más lento" que BDF, pero mis propios tiempos (≈1 s frente a ≈37 s) dan ≈37×, y lo corregí. En balance, fue una buena herramienta de apoyo para redactar y ordenar, pero la precisión de los datos dependió de mi verificación: ningún número entró al informe sin que yo lo comprobara contra mis archivos.
+La IA fue útil y precisa en la estructura de lo pedido, la redacción y la organización, y me ahorró tiempo en la revisión de texto y en la búsqueda de referencias. Sin embargo, tuvo algunos errores en relaciones o números que no coincidían con mis corridas, así que tuve que contrastar mis resultados para afirmar con precisión y seguridad. Por ejemplo, escribió que RK45 era "80× más lento" que BDF, pero mis propios tiempos (≈1 s frente a ≈37 s) dan ≈37×, y lo corregí. En balance, fue una buena herramienta de apoyo para redactar y ordenar, pero la precisión de los datos dependió de mi verificación: ningún número entró al informe sin que yo lo comprobara contra mis archivos.
 
 ### d) Prompts
 ### 1 — Estructura del README
@@ -265,7 +265,7 @@ La IA fue útil y precisa en la estructura de lo pedido, la redacción y la orga
 - **Prompt(s) que escribí:** 
   "Ayúdame a revisar la redacción y ver si hay partes que no se entienden"; "entrégame sugerencias de partes que no se entiendan".
 
-- **Qué usé de la respuesta y qué corregí o descarté:** acepté sugerencias de redacción; rechice o corregí afirmaciones que no coincidían con mis datos.
+- **Qué usé de la respuesta y qué corregí o descarté:** acepté sugerencias de redacción; rechacé o corregí afirmaciones que no coincidían con mis datos.
 
 ### 3 — Figura de conservación (fig00)
 - **Herramienta y modelo: Claude Opus 4.8**
@@ -285,7 +285,7 @@ La IA fue útil y precisa en la estructura de lo pedido, la redacción y la orga
 
 - **Qué usé de la respuesta y qué corregí o descarté:** incorporé observaciones sobre flujos y condiciones de borde.
 
-### 4 — Ecuaciones del modelo
+### 5 — Ecuaciones del modelo
 - **Herramienta y modelo: Claude Opus 4.8**
 - **Para qué:** verificar que no hayan errores en las ecuaciones y el modelo descrito.
 - **Sección o archivo afectado:** modelo.md
@@ -297,4 +297,4 @@ La IA fue útil y precisa en la estructura de lo pedido, la redacción y la orga
 Declaro que el texto de esta entrega es de mi autoría, que la información anterior es completa y veraz, y que puedo explicar todo el código entregado.
 
 
-Firma: ____________________
+Firma: Victoria Herceg · 9 de diciembre de 2026

@@ -228,3 +228,7 @@ docs/
 
 # Figuras de prueba de CryoEvap (no son resultados del proyecto)
 figs/borradores/
+
+# Andamiaje interno de IA (no entregable; se conserva local)
+CLAUDE.md
+.claude/
