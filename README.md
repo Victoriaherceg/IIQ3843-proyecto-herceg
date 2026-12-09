@@ -15,17 +15,11 @@ Pero la pérdida no es solo un problema económico, sino también de seguridad y
 Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulación como CryoEvap, un software 1-D de código abierto para la evaporación de líquidos criogénicos (Huerta & Vesovic, 2025), la herramienta base de este proyecto. Predecir bien el BOR es lo que permite dimensionar la aislación, el venteo y la re-licuefacción y cumplir los contratos de suministro; ahí es donde un modelo de evaporación más preciso aporta directamente a la transición energética chilena.
 
 ### Referencias
-
-**Bibliográficas**
-
 - Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde*. Gobierno de Chile. [enlace — completar]
 - Aziz, M., et al. (2020). *[título — completar]*. [publicación, DOI — completar]
 - Sand, M., et al. (2023). *[título — completar]*. [publicación, DOI — completar]
 - Schneider, et al. (2026). *[título — completar]*. [publicación — completar]
 - Huerta, F., & Vesovic, V. (2025). *CryoEvap: a Python package for modelling the evaporation of cryogenic liquids*. SoftwareX.
-
-**Industrial / prensa**
-
 - Belapurkar (s.f.). *Boil-off in refrigerated ammonia tanks*. [enlace — completar]
 - Comisión Europea, JRC (s.f.). *[título del informe — completar]*. [enlace — completar]
 - IMARC Group (2025). *[título / URL del precio del amoníaco — completar]*.
