@@ -223,7 +223,7 @@ A partir de aquí, el modelo se puede extender en varias direcciones. La más in
 
 ## 10. Declaración de uso de IA
 
-**Nombre:** Victoria Herceg · **Proyecto:** P__ · **Fecha:** 9 de diciembre de 2026
+**Nombre:** Victoria Herceg · **Proyecto:** P18 · **Fecha:** 9 de diciembre de 2026
 
 Marcar lo que corresponda:
 - [ ] No usé IA.
@@ -248,7 +248,7 @@ Usé la IA para acelerar la comprensión del código base, organizar referencias
 
 ### c) Reflexión sobre la calidad
 
-La IA fue útil y precisa en la estructura de lo pedido, la redacción y la organización, y me ahorró tiempo en la revisión de texto y en la búsqueda de referencias. Sin embargo, tuvo algunos errores en relaciones o números que no coincidían con mis corridas, así que tuve que contrastar mis resultados para afirmar con precisión y seguridad. Por ejemplo, escribió que RK45 era "80× más lento" que BDF, pero mis propios tiempos (≈1 s frente a ≈37 s) dan ≈37×, y lo corregí. En balance, fue una buena herramienta de apoyo para redactar y ordenar, pero la precisión de los datos dependió de mi verificación: ningún número entró al informe sin que yo lo comprobara contra mis archivos.
+La IA fue útil y precisa en la estructura de lo pedido, la redacción y la organización, y me ahorró tiempo en la revisión de texto y en la búsqueda de referencias. Sin embargo, tuvo algunos errores en relaciones o números que no coincidían con mis corridas, así que tuve que contrastar mis resultados para afirmar con precisión y seguridad. Por ejemplo, escribió que RK45 era "80× más lento" que BDF, pero mis propios tiempos (≈1 s frente a ≈37 s) dan ≈37×, y lo corregí. En balance, fue una buena herramienta de apoyo para redactar y ordenar, pero la precisión de los datos dependió de mi verificación: ningún número entró al informe sin que yo lo comprobara contra mis archivos. En cuanto a especificidad, las respuestas eran concretas cuando les daba mi contexto (mis CSV y mis borradores) y pedían verificación contra archivos puntuales. Sin ese contexto tendían a lo genérico, así que la utilidad dependía de qué tan específica fuera mi pregunta.
 
 ### d) Prompts
 ### 1 — Estructura del README
