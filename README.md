@@ -242,14 +242,59 @@ Marcar lo que corresponda:
 
 ### b) Cómo aproveché lo entregado por la IA
 
-Usé la IA para acelerar la comprensión del código base, organizar referencias y producir borradores de texto, pero no entregué nada tal cual salió. Tomé los borradores de cada sección y los reescribí en mi propia redacción, ajustando el nivel técnico y el encuadre. Todos los datos, figuras y tablas provienen de mis propias corridas: la IA no generó los resultados, sino que me ayudó a redactarlos y a verificarlos de forma cruzada contra mis archivos de salida. Cuando una afirmación no coincidía con mis datos, la corregí o la eliminé.
+Usé la IA para acelerar la comprensión del código base, organizar referencias y revisar la redacción, pidiéndole sugerencias. Tomé las sugerencias para corregir mi texto, ajustando el nivel técnico y el encuadre. Además, me ayudó a generar estructuras para organizar el README.md. Todos los datos, figuras y tablas provienen de mis propias corridas: la IA no generó los resultados, sino que me ayudó a redactarlos y a verificarlos de forma cruzada contra mis archivos de salida. Cuando una afirmación no coincidía con mis datos, la corregí o la eliminé.
 
 ### c) Reflexión sobre la calidad
 
-La IA fue útil y precisa en estructura, redacción y organización, pero no infalible en los datos: varias veces afirmó números o relaciones que no coincidían con mis corridas, y tuve que corregirlos contrastando con mis resultados. Un ejemplo concreto: al redactar el trabajo futuro, la IA sugirió extender el estudio al hidrógeno líquido "para ver si el tratamiento local llega a importar en el BOR". Al revisar mi propio `tab02_epsilon_bor.csv`, el ε_BOR del hidrógeno es −0,00038 %, unas 15 veces menor que el del amoníaco (−0,0056 %): en el BOR el efecto es aún más despreciable en hidrógeno, no mayor. Lo que sí crece en hidrógeno es el sesgo de conservación (del orden de −4 % frente a −0,8 % en amoníaco). Corregí la conclusión para que apuntara a la conservación y no al BOR, apoyándome en mis propios datos. Episodios como este me obligaron a verificar cada cifra antes de darla por buena.
+La IA fue útil y precisa en la estructura de lo pedido, la redacción y la organización, y me ahorró tiempo en la revisión de textp y en la búsqueda de referencias. Sin embargo, tuvo algunos errores en relaciones o números que no coincidían con mis corridas, así que tuve que contrastar mis resultados para afirmar con precisión y seguridad. Por ejemplo, escribió que RK45 era "80× más lento" que BDF, pero mis propios tiempos (≈1 s frente a ≈37 s) dan ≈37×, y lo corregí. En balance, fue una buena herramienta de apoyo para redactar y ordenar, pero la precisión de los datos dependió de mi verificación: ningún número entró al informe sin que yo lo comprobara contra mis archivos.
 
-Declaro que el texto de esta entrega es de mi autoría, que la información anterior
-es completa y veraz, y que puedo explicar todo el código entregado.
+### d) Prompts
+### 1 — Estructura del README
+- **Herramienta y modelo: Claude Opus 4.8**
+- **Para qué:** organizar las secciones y generar una base .md del README.
+- **Sección o archivo afectado:** README
+- **Prompt(s) que escribí:** 
+  "Ayúdame a organizar las secciones que piden en la pauta del README".
+
+- **Qué usé de la respuesta y qué corregí o descarté:** Pude ocupar un borrador para luego editar el README con la información correspondiente.
+
+### 2 — Redacción README
+- **Herramienta y modelo: Claude Opus 4.8**
+- **Para qué:** revisar claridad y exactitud de mis borradores de cada sección.
+- **Sección o archivo afectado:** README.md, secciones 1,2,6,7,8.
+- **Prompt(s) que escribí:** 
+  "Ayúdame a revisar la redacción y ver si hay partes que no se entienden"; "entrégame sugerencias de partes que no se entiendan".
+
+- **Qué usé de la respuesta y qué corregí o descarté:** acepté sugerencias de redacción; rechice o corregí afirmaciones que no coincidían con mis datos.
+
+### 3 — Figura de conservación (fig00)
+- **Herramienta y modelo: Claude Opus 4.8**
+- **Para qué:** revisar el pie y el título de la figura y que coincidiera con los datos.
+- **Sección o archivo afectado:** figs/fig00, pie de la Figura 1.
+- **Prompt(s) que escribí:**
+    "Esta es la imagen de fig00, ¿coincide con el pie? y la información".
+
+- **Qué usé de la respuesta y qué corregí o descarté:** precisé un par de cosas del pie de la figura.
+
+### 4 — Esquema físico
+- **Herramienta y modelo: Claude Opus 4.8**
+- **Para qué:** revisar el esquema de flujos de masa/energía que hice con draw.io.
+- **Sección o archivo afectado:** figs/esquema_fisico.
+- **Prompt(s) que escribí:** 
+    " Según el modelo que hemos estudiado, qué podría faltar o estar incorrecto de este esquema físico?" 
+
+- **Qué usé de la respuesta y qué corregí o descarté:** incorporé observaciones sobre flujos y condiciones de borde.
+
+### 4 — Ecuaciones del modelo
+- **Herramienta y modelo: Claude Opus 4.8**
+- **Para qué:** verificar que no hayan errores en las ecuaciones y el modelo descrito.
+- **Sección o archivo afectado:** modelo.md
+- **Prompt(s) que escribí:** 
+    "Revisa las ecuaciones y los tecnicismos usados, ¿hay algo que te llame la atención? Entregame sugerencias y comentarios." 
+
+- **Qué usé de la respuesta y qué corregí o descarté:** incorporé una ecuación importante que estaba faltando.
+
+Declaro que el texto de esta entrega es de mi autoría, que la información anterior es completa y veraz, y que puedo explicar todo el código entregado.
 
 
 Firma: ____________________
