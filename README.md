@@ -27,37 +27,20 @@ Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulaci�
 
 
 
-<!-- ================================================================= -->
-<!-- CRITERIO 2 (10%): brecha, modificación y resultado principal.      -->
-<!-- La figura más importante va cerca del inicio y se entiende sola.   -->
-<!-- ================================================================= -->
 ## 2. La brecha, la modificación y el resultado principal
 
-![Conservación de energía del vapor al refinar la malla: el caso base (propiedades
-promediadas) se aleja del cierre y el caso con propiedades locales
-converge.](figs/fig00_conservacion_transitorio.png)
+![](figs/fig00_conservacion_transitorio.png)
 
-*Figura 1. [Pie de figura POR ESCRIBIR: qué muestra, que la banda gris es el
-criterio < 1 %, que B satura en el sesgo del promediado de ρ y C converge.
-Tanque de amoníaco tipo Mejillones, régimen transitorio, residuo del tramo
-cuasi-estacionario.]*
+*Figura 1. Residuo del balance de energía del vapor (normalizado por el calor que entra al vapor) en función del paso de malla Δz, para un tanque de amoníaco tipo Mejillones en régimen transitorio. La banda gris marca el criterio de conservación |residuo| < 1 %. El caso base con propiedades promediadas (B, negro) se aleja de la conservación al refinar la malla y tiende al sesgo que predice el promediado de la densidad (ρ̄_V/ρ_V,sat − 1 = −2,02 %, línea punteada). El caso con propiedades locales (C, rojo) entra en la banda y converge hacia el cierre; la variante sin el sesgo de la velocidad de interfaz (azul) converge igual, lo que muestra que el residuo remanente de C proviene de ese término y no del tratamiento de propiedades.*
 
-**La brecha.** [POR ESCRIBIR: CryoEvap evalúa ρ, k y cp del vapor por nodo y luego
-los promedia en z; nadie había cuantificado el error de ese promediado sobre el BOR.]
+**La brecha**. CryoEvap ya evalúa con la temperatura la densidad, la conductividad térmica y la capacidad calorífica del vapor, y lo hace nodo por nodo a lo largo del tanque. Sin embargo, antes de resolver el transporte de energía, reemplaza esos valores por un único promedio para toda la columna de vapor. La idea es medir cuánto error introduce ese valor promediado en la predicción de la evaporación diaria, y esa es la pregunta que se abre en este trabajo.
 
-**La modificación.** [POR ESCRIBIR: subclase que evalúa las propiedades localmente
-en z, activables por separado; con las tres apagadas se recupera el caso base.]
+**La modificación.** La extensión es una subclase de la clase `Tank` de CryoEvap (en `src/tank_steady.py` para el estacionario y `src/tank_transient.py` para el transitorio) que sobreescribe dos cosas: cómo se evalúan las propiedades del vapor y cómo se ensambla la ecuación de energía. En lugar del promedio único, evalúa ρ, k y c_p en cada nodo con CoolProp y las mantiene locales dentro de la ecuación escrita en forma conservativa, con la conductividad tomada en las caras entre nodos mediante media armónica (que es lo correcto cuando varía en el espacio). La localidad se puede activar o desactivar por propiedad (ρ, k, c_p) de forma independiente, de modo que con las tres desactivadas el código vuelve a entregar exactamente el caso base de CryoEvap. Eso funciona como prueba de regresión ya que confirma que la extensión reproduce el original sin modificarlo.
 
-**El resultado principal.** [POR ESCRIBIR: el caso base no conserva la energía del
-vapor y su residuo no baja al refinar la malla (satura en ρ̄/ρ_sat − 1 ≈ −2 %);
-el caso con propiedades locales sí converge. El efecto sobre el BOR es, sin embargo,
-despreciable porque Q_VL es una fracción minúscula del calor total.]
+**El resultado principal.** El caso base no conserva la energía del vapor, cerrando el balance de energía de esa fase y normalizándolo por el calor que entra al vapor, queda un residuo que, en lugar de bajar al refinar la malla, se aleja de la conservación y tiende al sesgo que deja promediar la densidad (ρ̄_V/ρ_V,sat − 1 = −2,02 %). Es decir, es un error del modelo y no de la discretización. El caso con propiedades locales, en cambio, se comporta como corresponde: su residuo entra en la banda de |residuo| < 1 % y converge hacia cero al refinar la malla. Por otro lado, al mirar la cantidad que de verdad importa, el BOR, la diferencia entre ambos casos resulta despreciable (ε_BOR del orden de 10⁻³ %): el único calor que depende del perfil del vapor es el que cruza la interfaz por conducción (Q̇_VL), que es una fracción minúscula del calor total; la evaporación la gobiernan el calor que entra por las paredes del líquido (Q̇_L,in) y por el fondo (Q̇_b), idéntico en ambos casos. Por eso corregir el perfil del vapor mejora la conservación local pero casi no mueve el BOR. Como primera validación, el modelo aplicado a un tanque de amoníaco tipo Mejillones predice 0,025 %/día, justo por debajo del 0,04 %/día de diseño que reporta la industria.
 
 El modelo físico y matemático completo está en [`modelo.md`](modelo.md).
 
-<!-- ================================================================= -->
-<!-- CRITERIO 8 (10%): reproducibilidad. Esta parte la completa Claude. -->
-<!-- ================================================================= -->
 ## 3. Instalación
 
 ```bash
@@ -103,18 +86,13 @@ y en la sección de resultados.
 - `tests/` — pruebas de regresión y de coherencia física (66 tests).
 - `figs/`, `results/` — figuras y datos reproducibles.
 
-<!-- ================================================================= -->
-<!-- CRITERIO 6 (10%): métodos numéricos. Claude redacta esta sección.  -->
-<!-- ================================================================= -->
 ## 6. Métodos numéricos
 
 [Claude redacta: upwind de 1er orden, conductividad armónica en caras, punto fijo
 en el estacionario, integración BDF en el transitorio y por qué no RK45, cita de
 CryoEvap sin modificar, cómo se implementó la modificación.]
 
-<!-- ================================================================= -->
-<!-- CRITERIO 9 (10%): análisis base vs nuevo. Claude arma tablas; tú interpretas. -->
-<!-- ================================================================= -->
+
 ## 7. Resultados: caso base vs caso nuevo
 
 [Tablas (Claude) + interpretación física (tú): conservación B vs C, ε_BOR y su
@@ -122,18 +100,13 @@ límite, por qué el efecto sobre el BOR es despreciable. Marcar lo que NO es
 publicable: ε_BOR transitorio no converge con la malla; Q_VL de B vs C no es
 comparable como efecto físico.]
 
-<!-- ================================================================= -->
-<!-- CRITERIO 10 (10%): conclusiones, limitaciones y trabajo futuro.    -->
-<!-- ================================================================= -->
 ## 8. Conclusiones
 
 [POR ESCRIBIR: respaldadas por los resultados, con limitaciones (modelo isobárico,
 upwind de 1er orden, sesgo de v_int, Q_b supuesto) y trabajo futuro (barrido de
 presión para ΔH_LV, Rayleigh con μ(T)).]
 
-<!-- ================================================================= -->
-<!-- DECLARACIÓN DE IA (obligatoria). Equivale a la "última página".    -->
-<!-- ================================================================= -->
+
 ## 9. Declaración de uso de IA
 
 Marcar lo que corresponda:
