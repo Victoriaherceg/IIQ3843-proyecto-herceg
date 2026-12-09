@@ -14,16 +14,6 @@ Pero la pérdida no es solo un problema económico, sino también de seguridad y
 
 Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulación como CryoEvap, un software 1-D de código abierto para la evaporación de líquidos criogénicos (Huerta & Vesovic, 2025), la herramienta base de este proyecto. Predecir bien el BOR es lo que permite dimensionar la aislación, el venteo y la re-licuefacción y cumplir los contratos de suministro; ahí es donde un modelo de evaporación más preciso aporta directamente a la transición energética chilena.
 
-### Referencias
-
-- Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde. Chile, fuente energética para un planeta cero emisiones*. Gobierno de Chile. https://energia.gob.cl/sites/default/files/estrategia_h2_-_espanol.pdf
-- Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: a review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
-- Sand, M., Skeie, R. B., Sandstad, M., Krishnan, S., Myhre, G., Bryant, H., Derwent, R., Hauglustaine, D., Paulot, F., Prather, M., & Stevenson, D. (2023). A multi-model assessment of the Global Warming Potential of hydrogen. *Communications Earth & Environment*, 4, 203. https://doi.org/10.1038/s43247-023-00857-8
-- Schneider, H., Chamy, R., Valderrama, C., Morales, A., Farías, F., & Vinardell, S. (2026). Green hydrogen development in Chile: a review of deployment, techno-economics, and global market integration. *Clean Technologies*, 8(3), 72. https://doi.org/10.3390/cleantechnol8030072
-- Huerta, F., & Vesovic, V. (2025). CryoEvap: a Python package for modelling the evaporation of cryogenic liquids. *SoftwareX*.
-- Storti, L., Buccoliero, D., & Paesani, C. (2013). A risk based approach on selection of refrigerated ammonia storage. *Chemical Engineering Transactions*, 31, 571–576. https://www.aidic.it/cet/13/31/096.pdf
-- Belapurkar. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.shtml
-- IMARC Group. (2025). *Green ammonia prices, trend, chart, demand, market analysis — 2025 edition*. https://www.imarcgroup.com/green-ammonia-price-trend
 
 
 
@@ -94,10 +84,55 @@ y en la sección de resultados.
 
 ## 6. Métodos numéricos
 
-[Claude redacta: upwind de 1er orden, conductividad armónica en caras, punto fijo
-en el estacionario, integración BDF en el transitorio y por qué no RK45, cita de
-CryoEvap sin modificar, cómo se implementó la modificación.]
+El proyecto resuelve el modelo en estado estacionario, que es el alcance central de la entrega, y en régimen transitorio como extensión. La discretización espacial se hace por el método de líneas sobre una malla uniforme de N nodos en la coordenada vertical z, desde la interfaz líquido–vapor (z = 0) hasta el techo (z = l_V): eso convierte la ecuación en derivadas parciales en un sistema de ecuaciones, una por nodo.
 
+### Ecuaciones que se resuelven
+
+La ecuación de gobierno es el balance de energía del vapor (en forma conservativa):
+
+$$\rho(T)\,c_p(T)\left[\frac{\partial T}{\partial t} + \big(v(z)-v_{int}\big)\frac{\partial T}{\partial z}\right] = \frac{\partial}{\partial z}\!\left(k(T)\,\frac{\partial T}{\partial z}\right) + \dot{S}_w$$
+
+acoplada al balance de masa del líquido:
+
+$$\frac{dV_L}{dt} = -\frac{\dot{Q}_{L,in}+\dot{Q}_b+\dot{Q}_{VL}+\dot{Q}_{wi}}{\rho_L\,\Delta H_{LV}}$$
+
+La velocidad del vapor sale de la continuidad, no de una ecuación de momentum: $v(z)=v_z\,\rho_{V,sat}/\rho(T)$ y $v_{int}=v_z\,\rho_{V,sat}/\rho_L$. Las condiciones de borde son $T(0,t)=T_{sat}$ (interfaz) y $\partial T/\partial z|_{z=l_V}=0$ (techo). El término fuente de pared $\dot{S}_w$ y las expresiones del BOG y el BOR están en [`modelo.md`](modelo.md).
+
+### Discretización espacial
+
+**Conducción.** Diferencias finitas de segundo orden en forma conservativa, como la divergencia del flujo ∂/∂z(k ∂T/∂z). La conductividad se evalúa en las caras entre nodos mediante media armónica; esto preserva la continuidad del flujo de calor en la cara entre dos nodos de conductividad distinta, que es la condición física correcta cuando k varía en el espacio.
+
+**Advección.** El término (v − v_int) ∂T/∂z se discretiza con un esquema upwind de primer orden (diferencias hacia atrás). Como el vapor asciende desde la interfaz, el upwind toma la información aguas arriba y es estable, a costa de algo de difusión numérica.
+
+**Condiciones de borde.** Dirichlet en la interfaz (T(0) = T_sat) y Neumann en el techo (∂T/∂z = 0), esta última con una diferencia de segundo orden de un solo lado: 3·T_N − 4·T_{N−1} + T_{N−2} = 0. La condición inicial es vapor a saturación en toda la columna.
+
+### Cómo se resuelve cada ecuación
+
+**Estado estacionario** (`src/tank_steady.py`). El perfil de vapor se obtiene armando el sistema lineal M·T = b y resolviéndolo con un solver disperso (`scipy.sparse.linalg.spsolve`). Como las propiedades dependen de T, el sistema es no lineal y se resuelve por iteración de punto fijo (tolerancia 1e-9): en cada iteración se evalúan las propiedades con el perfil anterior, se re-arma M y se resuelve, hasta converger.
+
+**Régimen transitorio** (`src/tank_transient.py`). El sistema de EDOs del método de líneas (dT/dt por nodo, acoplado a dV_L/dt) se integra con `scipy.integrate.solve_ivp`.
+
+### Código base sin modificar
+
+El código base es CryoEvap, usado sin modificar y fijado al commit `859e9ba` en `requirements.txt` para que ese "sin modificar" sea verificable:
+
+> Huerta, F., & Vesovic, V. (2025). CryoEvap: An open-source software to simulate the evaporation of cryogenic liquids in vertically orientated storage tanks. *SoftwareX*, 30, 102099. https://doi.org/10.1016/j.softx.2025.102099
+
+CryoEvap implementa el modelo 1-D de evaporación no isobárica de Huerta, Tapia y Vesovic (2025) y evalúa las propiedades termofísicas con CoolProp (Bell et al., 2014). En su versión original, evalúa las propiedades del vapor en cada nodo pero las promedia espacialmente antes de resolver el transporte, e integra el transitorio con el integrador por defecto de `solve_ivp` (RK45, explícito).
+
+### Implementación de la modificación
+
+La modificación se implementa por subclase de la clase `Tank` de CryoEvap, sin tocar el código original. La subclase sobrescribe dos cosas: la evaluación de propiedades (ρ, k, c_p pasan a ser locales, un valor por nodo desde CoolProp, en vez de un promedio) y el ensamblaje de la ecuación de energía (se reescribe en forma conservativa, con la conductividad en las caras por media armónica). La localidad se puede activar o desactivar por propiedad, de modo que con las tres desactivadas se recupera exactamente el caso base, lo que sirve de prueba de regresión.
+
+### Problemas de estabilidad y precisión, y cambios al método
+
+Hubo dos cambios de método respecto del código base, ambos exigidos por las propiedades locales:
+
+1. La forma original, con propiedades constantes en el espacio, deja de conservar la energía cuando k varía nodo a nodo. Por eso se reescribió en forma conservativa y la conductividad se evaluó en las caras por media armónica. Este cambio es el que hace que el residuo del balance converja a cero al refinar la malla en el caso local, mientras que la forma promediada se estanca en un sesgo.
+
+2. Con propiedades locales el sistema de EDOs se vuelve más rígido (*stiff*): la conducción impone escalas de tiempo rápidas que obligarían a un integrador explícito a dar pasos muy pequeños. Con BDF (*backward differentiation formulas*, implícito) el caso se resuelve en segundos; con RK45 tarda decenas de veces más (≈37× en una medición informal de prototipo: ~1 s frente a ~37 s, no un benchmark verificado). Por eso el transitorio usa BDF por defecto.
+
+En cuanto a precisión, dos puntos se manejaron explícitamente: el esquema upwind introduce difusión numérica (compromiso de estabilidad), y CoolProp devuelve valores no definidos (NaN) justo sobre la curva de saturación, por lo que el nodo de la interfaz se desplaza levemente de la saturación antes de evaluar las propiedades. Sobre la convergencia del solver estacionario: el punto fijo converge en pocas iteraciones (5–10) en las mallas con las que se reportan resultados (N ≤ 1281), lo que verifica el test `test_convergencia_iteracion`. En mallas mucho más finas (N ≥ 5121) y para amoníaco, el punto fijo deja de converger y alcanza el límite de iteraciones; es una limitación conocida del método (ver §8), no un rango de uso.
 
 ## 7. Resultados: caso base vs caso nuevo
 
@@ -112,8 +147,24 @@ comparable como efecto físico.]
 upwind de 1er orden, sesgo de v_int, Q_b supuesto) y trabajo futuro (barrido de
 presión para ΔH_LV, Rayleigh con μ(T)).]
 
+## 9 Referencias
+## Referencias
 
-## 9. Declaración de uso de IA
+- Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: A review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
+- Belapurkar, V. C. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.pdf
+- Bell, I. H., Wronski, J., Quoilin, S., & Lemort, V. (2014). Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp. *Industrial & Engineering Chemistry Research*, 53(6), 2498–2508. https://doi.org/10.1021/ie4033999
+- Climates to Travel (s.f.). *Climate — Chile (Antofagasta)*. https://www.climatestotravel.com/climate/chile
+- Comisión Europea, Joint Research Centre (s.f.). *Design principles for NH₃ fully refrigerated large quantity storage* [presentación]. https://minerva.jrc.ec.europa.eu
+- Huerta, F., Tapia, I., & Vesovic, V. (2025). A 1-D model for the non-isobaric evaporation of cryogenic liquids in storage tanks. *Journal of Energy Storage*.
+- Huerta, F., & Vesovic, V. (2025). CryoEvap: An open-source software to simulate the evaporation of cryogenic liquids in vertically orientated storage tanks. *SoftwareX*, 30, 102099. https://doi.org/10.1016/j.softx.2025.102099
+- IMARC Group (2025). *Green ammonia price trend, index and forecast*. https://www.imarcgroup.com/green-ammonia-price-trend
+- Ministerio de Energía de Chile (2020). *Estrategia Nacional de Hidrógeno Verde*. Gobierno de Chile. https://energia.gob.cl/sites/default/files/documentos/green_h2_strategy_chile.pdf
+- Sand, M., Skeie, R. B., Sandstad, M., Krishnan, S., Myhre, G., Bryant, H., Derwent, R., Hauglustaine, D., Paulot, F., Prather, M., & Stevenson, D. (2023). A multi-model assessment of the global warming potential of hydrogen. *Communications Earth & Environment*, 4, 203. https://doi.org/10.1038/s43247-023-00857-8
+- Schneider, H., Chamy, R., Valderrama, C., Morales, A., Farías, F., & Vinardell, S. (2026). Green hydrogen development in Chile: A review of deployment, techno-economics, and global market integration. *Clean Technologies*, 8(3), 72. https://doi.org/10.3390/cleantechnol8030072
+- Storti, L., Buccoliero, D., & Paesani, C. (2013). A risk based approach on selection of refrigerated ammonia storage. *Chemical Engineering Transactions*, 31, 571–576. https://www.aidic.it/cet/13/31/096.pdf
+
+
+## 10. Declaración de uso de IA
 
 Marcar lo que corresponda:
 - [ ] No usé IA.
