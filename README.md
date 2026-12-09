@@ -5,10 +5,30 @@
 
 ## 1. La tecnología y su impacto en la transición energética
 El año 2020 Chile se propuso, mediante su Estrategia Nacional de Hidrógeno Verde, producir el hidrógeno verde más barato del mundo hacia 2030 y ubicarse entre los mayores exportadores globales hacia 2040 (Ministerio de Energía, 2020). La meta fijaba un costo nivelado del hidrógeno (el precio promedio por kilo a lo largo de la vida del proyecto) de USD 1,3 a 1,4/kg para 2030; hoy, sin embargo, ese costo se estima en torno a USD 3,1/kg por limitaciones de infraestructura y de las cadenas de suministro (Schneider et al., 2026). Con márgenes tan ajustados, cada pérdida de producto pesa en la economía del negocio.
+
 Transportar ese hidrógeno por barco obliga a licuarlo, y licuarlo exige enfriarlo hasta −253 °C, lo que complica y encarece su manejo. Por eso, en lugar de exportarlo como hidrógeno líquido, gran parte se convierte en amoníaco (NH₃): lleva un 17,8 % de hidrógeno en masa, se licúa a solo −33 °C y aprovecha la infraestructura portuaria existente, lo que lo vuelve el vector preferido para exportar energía a larga distancia (Aziz et al., 2020). Así, el amoníaco verde se ha vuelto el eje de la estrategia exportadora chilena, con Antofagasta/Mejillones y Magallanes como polos de producción.
-El amoníaco verde se almacena en tanques criogénicos y, por bien aislado que esté el tanque, siempre se filtra algo de calor desde el ambiente: una fracción del líquido se evapora cada día y genera el boil-off gas (BOG). Esa tasa de evaporación (boil-off rate, BOR) es del orden de 0,04 % del inventario por día en tanques refrigerados de amoníaco (Belapurkar, s.f.). Para dimensionar la pérdida, tomemos un tanque de 25.000 m³, un tamaño realista dentro del rango de 5.000 a 150.000 m³ que documenta la Comisión Europea (JRC, s.f.). Con una densidad del líquido ρ_L ≈ 682 kg/m³, almacena unas 17.000 toneladas de amoníaco. A 0,04 % diario se evaporan unas 6,8 t cada día; acumuladas a lo largo del año (×365) suman ~2.500 t, cerca del 15 % del inventario. A ~USD 800/t de amoníaco verde (IMARC Group, 2025), equivalen a unos USD 2 millones al año por tanque.
+
+El amoníaco verde se almacena en tanques criogénicos y, por bien aislado que esté el tanque, siempre se filtra algo de calor desde el ambiente: una fracción del líquido se evapora cada día y genera el boil-off gas (BOG). Esa tasa de evaporación (boil-off rate, BOR) es del orden de 0,04 % del inventario por día en tanques refrigerados de amoníaco (Belapurkar, s.f.). Para dimensionar la pérdida, tomemos un tanque de 25.000 m³, un tamaño realista dentro del rango de 5.000 a 150.000 m³ que documenta la Comisión Europea (JRC, s.f.). Con una densidad del líquido $\rho_L$ ≈ 682 kg/m³, almacena unas 17.000 toneladas de amoníaco. A 0,04 % diario se evaporan unas 6,8 t cada día; acumuladas a lo largo del año (×365) suman ~2.500 t, cerca del 15 % del inventario. A ~USD 800/t de amoníaco verde (IMARC Group, 2025), equivalen a unos USD 2 millones al año por tanque.
+
 Pero la pérdida no es solo un problema económico, sino también de seguridad y ambiental. En lo económico, cada tonelada venteada es ingreso perdido en un negocio de márgenes ajustados. En lo relativo a la seguridad, el BOG presuriza el tanque y obliga a ventearlo para evitar una sobrepresión, y lo que se libera es un gas tóxico y corrosivo. En lo ambiental, ventear el producto contradice el propósito mismo de producir energía limpia; el fenómeno ocurre en los dos criogénicos, pero en el hidrógeno el costo climático es aún más directo: su potencial de calentamiento global indirecto se estima en 11,6 ± 2,8 veces el del CO₂ a 100 años (Sand et al., 2023).
+
 Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulación como CryoEvap, un software 1-D de código abierto para la evaporación de líquidos criogénicos (Huerta & Vesovic, 2025), la herramienta base de este proyecto. Predecir bien el BOR es lo que permite dimensionar la aislación, el venteo y la re-licuefacción y cumplir los contratos de suministro; ahí es donde un modelo de evaporación más preciso aporta directamente a la transición energética chilena.
+
+### Referencias
+
+**Bibliográficas**
+
+- Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde*. Gobierno de Chile. [enlace — completar]
+- Aziz, M., et al. (2020). *[título — completar]*. [publicación, DOI — completar]
+- Sand, M., et al. (2023). *[título — completar]*. [publicación, DOI — completar]
+- Schneider, et al. (2026). *[título — completar]*. [publicación — completar]
+- Huerta, F., & Vesovic, V. (2025). *CryoEvap: a Python package for modelling the evaporation of cryogenic liquids*. SoftwareX.
+
+**Industrial / prensa**
+
+- Belapurkar (s.f.). *Boil-off in refrigerated ammonia tanks*. [enlace — completar]
+- Comisión Europea, JRC (s.f.). *[título del informe — completar]*. [enlace — completar]
+- IMARC Group (2025). *[título / URL del precio del amoníaco — completar]*.
 
 
 
