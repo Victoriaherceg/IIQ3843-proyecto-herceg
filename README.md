@@ -95,7 +95,7 @@ acoplada al balance de masa del líquido:
 
 $$\frac{dV_L}{dt} = -\frac{\dot{Q}_{L,in}+\dot{Q}_b+\dot{Q}_{VL}+\dot{Q}_{wi}}{\rho_L\,\Delta H_{LV}}$$
 
-La velocidad del vapor sale de la continuidad, no de una ecuación de momentum: $v(z)=v_z\,\rho_{V,sat}/\rho(T)$ y $v_{int}=v_z\,\rho_{V,sat}/\rho_L$. Las condiciones de borde son $T(0,t)=T_{sat}$ (interfaz) y $\partial T/\partial z|_{z=l_V}=0$ (techo). El término fuente de pared $\dot{S}_w$ y las expresiones del BOG y el BOR están en [`modelo.md`](modelo.md).
+La velocidad del vapor sale de la continuidad, no de una ecuación de momentum: $`v(z)=v_z\,\rho_{V,sat}/\rho(T)`$ y $`v_{int}=v_z\,\rho_{V,sat}/\rho_L`$. Las condiciones de borde son $T(0,t)=T_{sat}$ (interfaz) y $\partial T/\partial z|_{z=l_V}=0$ (techo). El término fuente de pared $\dot{S}_w$ y las expresiones del BOG y el BOR están en [`modelo.md`](modelo.md).
 
 ### Discretización espacial
 
