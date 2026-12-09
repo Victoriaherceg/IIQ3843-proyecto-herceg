@@ -18,17 +18,17 @@ Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulaci�
 
 **Bibliográficas**
 
-- Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde*. Gobierno de Chile. [enlace — completar]
-- Aziz, M., et al. (2020). *[título — completar]*. [publicación, DOI — completar]
-- Sand, M., et al. (2023). *[título — completar]*. [publicación, DOI — completar]
-- Schneider, et al. (2026). *[título — completar]*. [publicación — completar]
-- Huerta, F., & Vesovic, V. (2025). *CryoEvap: a Python package for modelling the evaporation of cryogenic liquids*. SoftwareX.
+- Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde. Chile, fuente energética para un planeta cero emisiones*. Gobierno de Chile. https://energia.gob.cl/sites/default/files/estrategia_h2_-_espanol.pdf
+- Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: a review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
+- Sand, M., Skeie, R. B., Sandstad, M., Krishnan, S., Myhre, G., Bryant, H., Derwent, R., Hauglustaine, D., Paulot, F., Prather, M., & Stevenson, D. (2023). A multi-model assessment of the Global Warming Potential of hydrogen. *Communications Earth & Environment*, 4, 203. https://doi.org/10.1038/s43247-023-00857-8
+- Schneider et al. (2026). *[PENDIENTE: completa título, publicación y DOI/URL de la fuente del costo ~USD 3,1/kg — no la pude ubicar]*
+- Huerta, F., & Vesovic, V. (2025). CryoEvap: a Python package for modelling the evaporation of cryogenic liquids. *SoftwareX*.
 
 **Industrial / prensa**
 
-- Belapurkar (s.f.). *Boil-off in refrigerated ammonia tanks*. [enlace — completar]
-- Comisión Europea, JRC (s.f.). *[título del informe — completar]*. [enlace — completar]
-- IMARC Group (2025). *[título / URL del precio del amoníaco — completar]*.
+- Belapurkar. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.shtml
+- Comisión Europea, JRC. (s.f.). *[PENDIENTE: confirma el documento JRC y su URL para el rango de 5.000–150.000 m³]*
+- IMARC Group. (2025). *Green ammonia prices, trend, chart, demand, market analysis — 2025 edition*. https://www.imarcgroup.com/green-ammonia-price-trend
 
 
 
