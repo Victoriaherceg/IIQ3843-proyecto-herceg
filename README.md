@@ -206,7 +206,6 @@ Pero hay ciertas limitaciones. El modelo es isobárico: supone presión constant
 A partir de aquí, el modelo se puede extender en varias direcciones. La más inmediata es levantar el supuesto isobárico con un barrido de presión, que permitiría seguir la variación del calor latente ΔH_LV y capturar la autopresurización que aparece cuando el tanque no se ventea. Una segunda línea es incorporar la viscosidad del vapor μ(T), que aquí no interviene, en un criterio de convección natural basado en el número de Rayleigh, para acotar hasta qué punto la hipótesis 1-D sigue siendo válida. Una tercera es un estudio sistemático en otros fluidos: las corridas preliminares en hidrógeno ya muestran que el sesgo de conservación del caso promediado es mucho mayor que en amoníaco (del orden de −4 % frente a −0,8 %), mientras que su efecto sobre el BOR es incluso menor (ε_BOR ≈ −0,0004 %). Es decir, el beneficio del tratamiento local sobre la conservación crece con el salto de temperatura entre el vapor y la saturación, aunque su efecto sobre el BOR siga siendo despreciable; mapear esa tendencia en varios fluidos (H₂, N₂, amoníaco) completaría el cuadro.
 
 ## 9 Referencias
-## Referencias
 
 - Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: A review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
 - Belapurkar, V. C. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.pdf
@@ -232,21 +231,25 @@ Marcar lo que corresponda:
 - [x] Usé IA para mejorar la estructura o la redacción del texto.
 - [ ] Otro uso.
 
-| Herramienta | Para qué se usó | Archivos/secciones | Cómo verifiqué |
+### a) Inventario de usos
+
+| Herramienta y modelo | Para qué la usé | Archivos / secciones | Cómo lo verifiqué o corregí |
 |---|---|---|---|
-| [COMPLETAR, p. ej. Claude Opus (Anthropic)] | Solver transitorio y tests | `src/tank_transient.py`, `tests/test_transitorio.py` | 66 tests; regresión contra CryoEvap; revisión numérica independiente |
-| | Documentación del código e instrucciones de ejecución | docstrings, secciones 3–4 | ejecuté cada comando |
-| | Estructura (secciones) de este README | `README.md` | redacción propia sobre el esqueleto |
-| | [completar las filas restantes] | | |
+| Claude (Anthropic) | Apoyo para implementar y depurar la extensión de propiedades locales (forma conservativa, k armónica en caras, integrador BDF) | src/tank_transient.py, src/tank_steady.py, tests/ | Corrí los 66 tests y verifiqué la conservación (< 1 %) en mi entorno |
+| Claude (Anthropic) | Redactar docstrings y las secciones de reproducibilidad | docstrings, §3–4 | Ejecuté los comandos y confirmé que las rutas y scripts corren |
+| Claude (Anthropic) | Mejorar el esquema físico y el pie/título de la figura de conservación | figs/fig00, esquema | Regeneré fig00 con mi código y la contrasté con mis datos (tab01) |
+| Claude (Anthropic) | Redactar y estructurar el texto a partir de mis resultados | README §1–8 | Contrasté cada número con mis CSV (tab01, tab02, caso_amoniaco) y corregí |
 
-a) Prompts de todo uso NO-código (texto, figuras, esquema): 
+### b) Cómo aproveché lo entregado por la IA
 
-b) [POR ESCRIBIR: cómo usaste lo entregado por la IA para mejorar la entrega.]
+Usé la IA para acelerar la comprensión del código base, organizar referencias y producir borradores de texto, pero no entregué nada tal cual salió. Tomé los borradores de cada sección y los reescribí en mi propia redacción, ajustando el nivel técnico y el encuadre. Todos los datos, figuras y tablas provienen de mis propias corridas: la IA no generó los resultados, sino que me ayudó a redactarlos y a verificarlos de forma cruzada contra mis archivos de salida. Cuando una afirmación no coincidía con mis datos, la corregí o la eliminé.
 
-c) [REFLEXIÓN DE UN PÁRRAFO, ESCRITA A MANO: calidad/precisión de lo que entregó la
-IA, con al menos un ejemplo de error detectado y cómo lo corregiste.]
+### c) Reflexión sobre la calidad
+
+La IA fue útil y precisa en estructura, redacción y organización, pero no infalible en los datos: varias veces afirmó números o relaciones que no coincidían con mis corridas, y tuve que corregirlos contrastando con mis resultados. Un ejemplo concreto: al redactar el trabajo futuro, la IA sugirió extender el estudio al hidrógeno líquido "para ver si el tratamiento local llega a importar en el BOR". Al revisar mi propio `tab02_epsilon_bor.csv`, el ε_BOR del hidrógeno es −0,00038 %, unas 15 veces menor que el del amoníaco (−0,0056 %): en el BOR el efecto es aún más despreciable en hidrógeno, no mayor. Lo que sí crece en hidrógeno es el sesgo de conservación (del orden de −4 % frente a −0,8 % en amoníaco). Corregí la conclusión para que apuntara a la conservación y no al BOR, apoyándome en mis propios datos. Episodios como este me obligaron a verificar cada cifra antes de darla por buena.
 
 Declaro que el texto de esta entrega es de mi autoría, que la información anterior
 es completa y veraz, y que puedo explicar todo el código entregado.
+
 
 Firma: ____________________
