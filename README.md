@@ -223,6 +223,8 @@ A partir de aquí, el modelo se puede extender en varias direcciones. La más in
 
 ## 10. Declaración de uso de IA
 
+**Nombre:** Victoria Herceg · **Proyecto:** P__ · **Fecha:** 9 de diciembre de 2026
+
 Marcar lo que corresponda:
 - [ ] No usé IA.
 - [x] Usé IA para escribir, depurar o modificar el código.
@@ -294,14 +296,14 @@ La IA fue útil y precisa en la estructura de lo pedido, la redacción y la orga
 
 - **Qué usé de la respuesta y qué corregí o descarté:** incorporé una ecuación importante que estaba faltando.
 
-Declaro que el texto de esta entrega es de mi autoría, que la información anterior es completa y veraz, y que puedo explicar todo el código entregado.
-
-### 6 —  Revisión de LaTeX en GitHub
+### 6 — Revisión de LaTeX en GitHub
 - **Herramienta y modelo:** Claude Opus 4.8
 - **Para qué:** corregir que las fórmulas en línea no se renderizaran en GitHub (salían en crudo y en cursiva).
 - **Sección o archivo afectado:** README.md y modelo.md
 - **Prompt(s) que escribí:**
   "¿Por qué las ecuaciones se ve así?" (con una captura del math sin renderizar).
 - **Qué usé de la respuesta y qué corregí o descarté:** se identificó que GitHub no renderiza de forma fiable el math en línea `$...$` con subíndices; se pasó todo el math en línea a la forma con backticks `` $`...`$ ``. Verifiqué en github.com (pestaña Preview) que las fórmulas quedaran bien antes de dar por buena la corrección.
+
+Declaro que el texto de esta entrega es de mi autoría, que la información anterior es completa y veraz, y que puedo explicar todo el código entregado.
 
 Firma: Victoria Herceg · 9 de diciembre de 2026
