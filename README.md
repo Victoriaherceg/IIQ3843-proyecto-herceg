@@ -16,17 +16,12 @@ Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulaci�
 
 ### Referencias
 
-**Bibliográficas**
-
 - Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde. Chile, fuente energética para un planeta cero emisiones*. Gobierno de Chile. https://energia.gob.cl/sites/default/files/estrategia_h2_-_espanol.pdf
 - Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: a review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
 - Sand, M., Skeie, R. B., Sandstad, M., Krishnan, S., Myhre, G., Bryant, H., Derwent, R., Hauglustaine, D., Paulot, F., Prather, M., & Stevenson, D. (2023). A multi-model assessment of the Global Warming Potential of hydrogen. *Communications Earth & Environment*, 4, 203. https://doi.org/10.1038/s43247-023-00857-8
 - Schneider, H., Chamy, R., Valderrama, C., Morales, A., Farías, F., & Vinardell, S. (2026). Green hydrogen development in Chile: a review of deployment, techno-economics, and global market integration. *Clean Technologies*, 8(3), 72. https://doi.org/10.3390/cleantechnol8030072
 - Huerta, F., & Vesovic, V. (2025). CryoEvap: a Python package for modelling the evaporation of cryogenic liquids. *SoftwareX*.
 - Storti, L., Buccoliero, D., & Paesani, C. (2013). A risk based approach on selection of refrigerated ammonia storage. *Chemical Engineering Transactions*, 31, 571–576. https://www.aidic.it/cet/13/31/096.pdf
-
-**Industrial / prensa**
-
 - Belapurkar. (s.f.). *Boil-off in refrigerated ammonia tanks*. Chemical Engineering Resources. https://www.cheresources.com/refnh3tanks.shtml
 - IMARC Group. (2025). *Green ammonia prices, trend, chart, demand, market analysis — 2025 edition*. https://www.imarcgroup.com/green-ammonia-price-trend
 
