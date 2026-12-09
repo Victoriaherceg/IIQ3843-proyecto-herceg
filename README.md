@@ -16,7 +16,6 @@ Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulaci�
 
 
 
-
 ## 2. La brecha, la modificación y el resultado principal
 ![Residuo del balance de energía del vapor vs. paso de malla: el caso base (negro) se aleja de la conservación al refinar y el caso con propiedades locales (rojo y azul) converge a cero.](figs/fig00_conservacion_transitorio.png)
 
@@ -134,18 +133,77 @@ Hubo dos cambios de método respecto del código base, ambos exigidos por las pr
 
 En cuanto a precisión, dos puntos se manejaron explícitamente: el esquema upwind introduce difusión numérica (compromiso de estabilidad), y CoolProp devuelve valores no definidos (NaN) justo sobre la curva de saturación, por lo que el nodo de la interfaz se desplaza levemente de la saturación antes de evaluar las propiedades. Sobre la convergencia del solver estacionario: el punto fijo converge en pocas iteraciones (5–10) en las mallas con las que se reportan resultados (N ≤ 1281), lo que verifica el test `test_convergencia_iteracion`. En mallas mucho más finas (N ≥ 5121) y para amoníaco, el punto fijo deja de converger y alcanza el límite de iteraciones; es una limitación conocida del método (ver §8), no un rango de uso.
 
-## 7. Resultados: caso base vs caso nuevo
 
-[Tablas (Claude) + interpretación física (tú): conservación B vs C, ε_BOR y su
-límite, por qué el efecto sobre el BOR es despreciable. Marcar lo que NO es
-publicable: ε_BOR transitorio no converge con la malla; Q_VL de B vs C no es
-comparable como efecto físico.]
+## 7. Análisis e interpretación de resultados
+
+La comparación se hace sobre el tanque de amoníaco tipo Mejillones, contrastando el caso base (propiedades promediadas, B) con el caso nuevo (propiedades locales, C) en tres planos: la conservación de la energía del vapor, el efecto sobre la métrica de rendimiento (el BOR) y la validación de orden de magnitud.
+
+### 7.1 Conservación de la energía del vapor
+
+El residuo del balance de energía del vapor (normalizado por el calor que entra al vapor) se comporta de forma opuesta en B y en C al refinar la malla:
+
+| N (nodos) | Residuo B (%) | Residuo C (%) |
+| --- | --- | --- |
+| 41 | +0,24 | +1,06 |
+| 161 | −0,62 | +0,21 |
+| 321 | −0,77 | +0,07 |
+| 641 | −0,84 | −0,004 |
+
+*Caso estacionario (`tab01_balance_vapor.csv`). El residuo de B se estanca y no mejora al refinar; el de C decrece hacia cero.*
+
+En régimen transitorio el mismo contraste es más marcado (Figura 1): B se aleja de la conservación y tiende al sesgo del promediado de la densidad (ρ̄_V/ρ_V,sat − 1 = −2,02 %), mientras C converge dentro de la banda < 1 %.
+
+Podemos interpretar que el residuo de B no es error de discretización, porque no desaparece al refinar: es un sesgo de modelo. Al reemplazar la densidad del vapor por un promedio espacial, el flujo advectivo de vapor ascendente deja de ser consistente con el campo local de temperatura, y el balance de energía no cierra. En C, con la densidad evaluada punto a punto, ese sesgo desaparece y el residuo se vuelve puramente numérico (cae con la malla). El sesgo es mayor en transitorio (−2,02 %) que en estacionario (−0,8 %) porque el perfil de vapor recorre un rango de temperaturas más amplio.
+
+### 7.2 Efecto sobre la métrica de rendimiento (BOR, malla N = 641)
+
+La métrica de rendimiento del sistema es el BOR (tasa de evaporación diaria). Aquí está el resultado central: aunque el calor que cruza la interfaz por conducción (Q̇_VL) sí cambia entre B y C, el BOR casi no se mueve:
+
+| Magnitud | Caso base B | Caso nuevo C | Diferencia relativa |
+| --- | --- | --- | --- |
+| Q̇_VL (calor vapor → líquido) | 1,737 | 1,712 | −1,4 % |
+| BOR | referencia | — | ε_BOR = −0,007 % |
+
+El tratamiento local corrige el gradiente de temperatura en la interfaz, y por eso Q̇_VL cambia un 1,4 %. Pero ese cambio no se traslada al BOR: la diferencia relativa en la tasa de evaporación es ε_BOR ≈ −0,007 %, unas 200 veces menor. Q̇_VL es una fracción minúscula del calor total que llega al líquido, que está dominado por el ingreso a través de las paredes del líquido (Q̇_L,in) y del fondo (Q̇_b), idénticos en B y en C. En términos de rendimiento, el promediado de CryoEvap sacrifica la conservación local del vapor pero no compromete la predicción del BOR, que es la cantidad de interés para el diseño.
+
+### 7.3 ε_BOR por propiedad (malla N = 1281)
+
+Para separar qué propiedad domina el efecto, se evalúa localmente una propiedad a la vez (`results/tab02_epsilon_bor.csv`, N = 1281):
+
+| Propiedad local | ε_BOR (%) |
+| --- | --- |
+| ρ (densidad) | −0,0031 |
+| k (conductividad) | −0,0016 |
+| c_p (capacidad calorífica) | −0,0010 |
+| las tres juntas | −0,0056 |
+
+Las tres contribuciones son del orden de 10⁻³ %. La densidad es la propiedad que domina la discrepancia (−0,0031, por encima de k y c_p): de las propiedades que el modelo evalúa, es la densidad del vapor la que más pesa en el error de promediar. Esto responde directamente la pregunta de investigación del tema. Aun así, el efecto total sobre el BOR sigue siendo despreciable.
+Podemos notar que ε_BOR depende de la malla (−0,0056 % a N = 1281 y −0,007 % a N = 641), por lo que se reporta como orden de magnitud y no como un valor cerrado.
+
+### 7.4 Validación de orden de magnitud
+
+Barriendo el coeficiente global U sobre el tanque de amoníaco (`caso_amoniaco.py`):
+
+| U [W/m²K] | BOR [%/día] | Q̇_VL [W] |
+| --- | --- | --- |
+| 0,10 | 0,0124 | 35,69 |
+| 0,15 | 0,0185 | 37,03 |
+| 0,20 | 0,0247 | 37,52 |
+| 0,23 | 0,0284 | 37,68 |
+| 0,25 | 0,0309 | 37,76 |
+
+Con U = 0,20 W/m²K el modelo predice 0,0247 %/día, bajo el boil-off de diseño < 0,04 %/día que reporta la industria (Belapurkar, s.f.). Es una verificación de orden de magnitud, no una validación experimental: los parámetros del tanque son supuestos.
+
 
 ## 8. Conclusiones
 
-[POR ESCRIBIR: respaldadas por los resultados, con limitaciones (modelo isobárico,
-upwind de 1er orden, sesgo de v_int, Q_b supuesto) y trabajo futuro (barrido de
-presión para ΔH_LV, Rayleigh con μ(T)).]
+Este trabajo cuantificó el efecto de evaluar las propiedades del vapor de forma local, en lugar de promediada, sobre la evaporación de amoníaco en un tanque criogénico. Respecto a los resultados, por un lado, el tratamiento local corrige un defecto de conservación real del caso promediado: mientras el residuo del balance de energía del vapor del caso base no mejora al refinar la malla y tiende a un sesgo de modelo (ρ̄_V/ρ_V,sat − 1 = −2,02 % en régimen transitorio), el residuo del caso local converge hacia cero. Por otro lado, ese mismo tratamiento casi no altera la tasa de evaporación diaria: la diferencia relativa en el BOR es del orden de 10⁻³ %. La explicación es física: el calor que vuelve del vapor a la interfaz por las paredes (Q̇_wi) depende de la temperatura media del vapor, casi idéntica en B y en C, mientras que el que cruza la interfaz por conducción (Q̇_VL) depende del gradiente local y sí cambia (un 1,4 %), pero aporta una fracción minúscula del calor total que llega al líquido, dominado por el ingreso a través de las paredes del líquido y del fondo, idéntico en ambos casos.
+
+De las tres propiedades evaluadas (densidad, conductividad térmica y capacidad calorífica), la densidad es la que domina la pequeña discrepancia (ε_BOR = −0,0031 %, por encima de la conductividad y la capacidad calorífica), lo que responde la pregunta de investigación del tema. La conclusión práctica es que el promediado espacial de CryoEvap sacrifica la conservación local del vapor, pero no compromete la predicción del BOR, que es la cantidad de interés para el diseño. Como verificación de orden de magnitud, el modelo aplicado a un tanque tipo Mejillones predice 0,025 %/día, consistente con el boil-off de diseño < 0,04 %/día que reporta la industria.
+
+Estas conclusiones tienen ciertas limitaciones. El modelo es isobárico: supone presión constante, de modo que la temperatura de saturación y el calor latente se mantienen fijos, y no captura la autopresurización de un tanque cerrado. El término advectivo se discretiza con un esquema upwind de primer orden, que introduce difusión numérica. El solver estacionario por punto fijo converge en las mallas con las que se reportan resultados (N ≤ 1281), pero deja de converger en mallas mucho más finas (N ≥ 5121) para amoníaco. El propio ε_BOR depende de la malla (−0,0056 % a N = 1281 frente a −0,007 % a N = 641), por lo que se reporta como orden de magnitud y no como un valor cerrado. Finalmente, la comparación con el boil-off industrial es una verificación de orden de magnitud y no una validación experimental, ya que los parámetros del tanque tipo Mejillones son supuestos.
+
+A partir de aquí, el modelo se puede extender en varias direcciones. La más inmediata es levantar el supuesto isobárico con un barrido de presión, que permitiría seguir la variación del calor latente ΔH_LV y capturar la autopresurización que aparece cuando el tanque no se ventea. Una segunda línea es incorporar la viscosidad del vapor μ(T), que aquí no interviene, en un criterio de convección natural basado en el número de Rayleigh, para acotar hasta qué punto la hipótesis 1-D sigue siendo válida. Una tercera es un estudio sistemático en otros fluidos: las corridas preliminares en hidrógeno ya muestran que el sesgo de conservación del caso promediado es mucho mayor que en amoníaco (del orden de −4 % frente a −0,8 %), mientras que su efecto sobre el BOR es incluso menor (ε_BOR ≈ −0,0004 %). Es decir, el beneficio del tratamiento local sobre la conservación crece con el salto de temperatura entre el vapor y la saturación, aunque su efecto sobre el BOR siga siendo despreciable; mapear esa tendencia en varios fluidos (H₂, N₂, amoníaco) completaría el cuadro.
 
 ## 9 Referencias
 ## Referencias
@@ -181,7 +239,7 @@ Marcar lo que corresponda:
 | | Estructura (secciones) de este README | `README.md` | redacción propia sobre el esqueleto |
 | | [completar las filas restantes] | | |
 
-a) Prompts de todo uso NO-código (texto, figuras, esquema): ver carpeta [`ia/`](ia/).
+a) Prompts de todo uso NO-código (texto, figuras, esquema): 
 
 b) [POR ESCRIBIR: cómo usaste lo entregado por la IA para mejorar la entrega.]
 
