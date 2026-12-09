@@ -21,7 +21,7 @@ Para anticipar cuánto se pierde, los ingenieros recurren a modelos de simulaci�
 - Ministerio de Energía (2020). *Estrategia Nacional de Hidrógeno Verde. Chile, fuente energética para un planeta cero emisiones*. Gobierno de Chile. https://energia.gob.cl/sites/default/files/estrategia_h2_-_espanol.pdf
 - Aziz, M., Wijayanta, A. T., & Nandiyanto, A. B. D. (2020). Ammonia as effective hydrogen storage: a review on production, storage and utilization. *Energies*, 13(12), 3062. https://doi.org/10.3390/en13123062
 - Sand, M., Skeie, R. B., Sandstad, M., Krishnan, S., Myhre, G., Bryant, H., Derwent, R., Hauglustaine, D., Paulot, F., Prather, M., & Stevenson, D. (2023). A multi-model assessment of the Global Warming Potential of hydrogen. *Communications Earth & Environment*, 4, 203. https://doi.org/10.1038/s43247-023-00857-8
-- Schneider et al. (2026). *[PENDIENTE: completa título, publicación y DOI/URL de la fuente del costo ~USD 3,1/kg — no la pude ubicar]*
+- Schneider, H., Chamy, R., Valderrama, C., Morales, A., Farías, F., & Vinardell, S. (2026). Green hydrogen development in Chile: a review of deployment, techno-economics, and global market integration. *Clean Technologies*, 8(3), 72. https://doi.org/10.3390/cleantechnol8030072
 - Huerta, F., & Vesovic, V. (2025). CryoEvap: a Python package for modelling the evaporation of cryogenic liquids. *SoftwareX*.
 
 **Industrial / prensa**
